@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Sahab Store</title>
+<style>
+:root{--blue:#0b57d0;--blue2:#4285f4;--ink:#202124;--muted:#5f6368;--line:#e8eaed;--bg:#fff;--soft:#f1f3f4;--green:#188038}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Roboto,"Google Sans",Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app-shell{max-width:1120px;margin:auto;min-height:100vh;padding-bottom:82px}
+.header{height:66px;display:flex;align-items:center;gap:12px;padding:0 18px;position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid #f1f3f4}
+.menu{width:38px;height:38px;border-radius:50%;background:transparent;color:#5f6368;font-size:22px}
+.brand{display:flex;align-items:center;gap:8px;min-width:145px}.brandmark{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#4285f4 0 48%,#34a853 48% 68%,#fbbc04 68% 83%,#ea4335 83%);display:grid;place-items:center;color:white;font-weight:900;font-size:17px}.brandname{font-size:18px;font-weight:600;letter-spacing:-.4px}.brandname span{color:#4285f4}
+.search{height:44px;flex:1;max-width:570px;margin-right:auto;border-radius:24px;background:#f1f3f4;display:flex;align-items:center;padding:0 15px;gap:10px;color:#5f6368}.search input{border:0;outline:0;background:transparent;min-width:0;flex:1;font-size:14px;color:#202124}.avatar{width:34px;height:34px;border-radius:50%;background:#d3e3fd;color:#174ea6;display:grid;place-items:center;font-weight:700;margin-right:5px}
+.tabs{display:flex;gap:28px;padding:0 24px;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}.tabs button{background:none;padding:15px 2px 13px;color:#5f6368;font-size:13px;position:relative}.tabs button.active{color:var(--blue);font-weight:600}.tabs button.active:after{content:"";height:3px;border-radius:3px 3px 0 0;background:var(--blue);position:absolute;bottom:0;left:0;right:0}
+main{padding:20px 22px}.section{margin:10px 0 28px}.section-title{font-size:20px;font-weight:600;margin:0 0 15px;letter-spacing:-.3px}.sub{font-size:12px;color:var(--muted);margin:-8px 0 15px}
+.feature{display:grid;grid-template-columns:1.12fr .88fr;border-radius:20px;overflow:hidden;background:#e8f0fe;min-height:210px}.feature-copy{padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.feature-label{font-size:11px;color:#174ea6;font-weight:600;margin-bottom:9px}.feature h2{font-size:24px;line-height:1.5;margin:0 0 7px;font-weight:650}.feature p{font-size:12px;line-height:1.9;color:#3c4043;margin:0 0 16px}.feature button{background:#0b57d0;color:white;border-radius:22px;padding:10px 20px;font-size:12px;font-weight:600}.feature-art{display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#fff 0 10%,#c2d7ff 11% 25%,#a8c7fa 26% 50%,#8ab4f8 51%);font-size:90px}
+.app-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.app-card{min-width:0;cursor:pointer;border-radius:14px;padding:8px 7px 12px;transition:background .15s}.app-card:active{background:#f1f3f4}.app-card:hover{background:#f8fafd}.app-icon{width:68px;height:68px;border-radius:17px;display:grid;place-items:center;font-size:34px;margin-bottom:10px;box-shadow:inset 0 0 0 1px #00000008;overflow:hidden}.app-icon img{width:100%;height:100%;object-fit:cover}.app-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px}.app-meta{font-size:10px;color:#5f6368;line-height:1.7}.stars{font-size:10px;color:#5f6368;margin-top:4px}.stars b{font-weight:500;color:#3c4043}
+.category-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.category{border:1px solid #dadce0;border-radius:14px;background:#fff;padding:15px 8px;display:flex;align-items:center;gap:10px;color:#3c4043;text-align:right}.category .ci{font-size:23px}.category b{font-size:12px;font-weight:500}
+.publish-card{border:1px solid #dadce0;border-radius:18px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:15px}.publish-card h3{font-size:16px;margin:0 0 6px}.publish-card p{font-size:11px;line-height:1.8;color:#5f6368;margin:0}.blue-btn{background:#0b57d0;color:white;border-radius:22px;padding:11px 19px;font-size:12px;font-weight:600;white-space:nowrap}
+.footer-note{font-size:10px;line-height:1.9;color:#777;padding:10px 3px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e8eaed;z-index:6;display:flex;justify-content:center;padding:7px 12px calc(7px + env(safe-area-inset-bottom))}.bottom-inner{width:min(500px,100%);display:flex;justify-content:space-around}.bottom button{background:transparent;color:#5f6368;font-size:10px;min-width:70px;padding:4px;display:grid;justify-items:center;gap:3px}.bottom button span{font-size:20px}.bottom button.active{color:#0b57d0}.bottom button.active span{background:#e8f0fe;border-radius:20px;padding:2px 17px}
+.overlay{position:fixed;inset:0;background:white;z-index:20;display:none;overflow:auto}.overlay.show{display:block}.detail-top{height:58px;display:flex;align-items:center;padding:0 16px;gap:15px;border-bottom:1px solid var(--line)}.backbtn{font-size:24px;color:#5f6368;background:none}.detail-wrap{max-width:780px;margin:auto;padding:24px 22px 100px}.detail-head{display:flex;gap:18px;align-items:center}.detail-icon{width:88px;height:88px;border-radius:22px;display:grid;place-items:center;font-size:45px;flex-shrink:0;box-shadow:inset 0 0 0 1px #0000000b}.detail-title{font-size:23px;font-weight:600;margin:0 0 7px}.detail-dev{font-size:12px;color:#188038;margin-bottom:8px}.detail-stats{display:flex;gap:18px;margin:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}.stat{text-align:center;flex:1;border-left:1px solid var(--line)}.stat:last-child{border:0}.stat b{display:block;font-size:13px;font-weight:600}.stat small{font-size:10px;color:#5f6368;display:block;margin-top:5px}.install{width:100%;background:#0b57d0;color:#fff;border-radius:24px;padding:13px;font-size:13px;font-weight:600;margin:3px 0 18px}.install:disabled{background:#9aa0a6}.detail-desc{font-size:13px;line-height:2;color:#3c4043}.screens{display:flex;gap:10px;overflow:auto;margin-top:14px}.screen{min-width:125px;height:205px;border-radius:14px;background:linear-gradient(150deg,#e8f0fe,#d2e3fc);display:grid;place-items:center;font-size:42px}
+.modal-bg{position:fixed;inset:0;background:#20212466;z-index:30;display:none;align-items:flex-end;justify-content:center;padding:10px}.modal-bg.show{display:flex}.modal{width:min(540px,100%);background:#fff;border-radius:22px;padding:20px;max-height:90vh;overflow:auto}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.modal-head b{font-size:17px}.x{background:#f1f3f4;border-radius:50%;width:34px;height:34px;font-size:20px;color:#5f6368}.field{margin:12px 0}.field label{display:block;font-size:11px;color:#5f6368;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #dadce0;border-radius:10px;background:#fff;outline:none;font-size:12px}.field textarea{min-height:75px}.hint{font-size:10px;line-height:1.8;color:#777}.wide{width:100%;padding:13px;border-radius:22px;background:#0b57d0;color:#fff;font-size:12px;font-weight:600}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);z-index:40;background:#303134;color:#fff;border-radius:24px;padding:11px 17px;font-size:11px;display:none;max-width:90%}
+.empty{grid-column:1/-1;color:#777;font-size:12px;padding:20px}
+@media(max-width:650px){.brand{min-width:auto}.brandname{font-size:16px}.header{padding:0 12px;gap:8px}.search{height:40px}.tabs{gap:23px;padding:0 17px}main{padding:17px 15px}.feature{min-height:190px}.feature-copy{padding:17px}.feature h2{font-size:19px}.feature-art{font-size:66px}.app-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.app-icon{width:58px;height:58px;font-size:29px}.section-title{font-size:18px}.category-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:370px){.app-row{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-art{font-size:52px}.feature h2{font-size:17px}}
+
+/* Sahab Store premium motion */
+.modal-bg.publish-mode{align-items:stretch;padding:0;background:rgba(7,18,42,.72);backdrop-filter:blur(12px);animation:veilIn .35s ease}
+.modal-bg.publish-mode .modal{width:100%;max-width:none;height:100%;max-height:none;border-radius:0;padding:0;overflow:auto;background:linear-gradient(145deg,#f8fbff,#eef4ff 55%,#fff);animation:publishIn .55s cubic-bezier(.2,.85,.25,1)}
+.modal-bg.publish-mode .modal-head{position:sticky;top:0;z-index:2;padding:15px 18px;margin:0;background:#ffffffdf;backdrop-filter:blur(16px);border-bottom:1px solid #dce7fb}
+.modal-bg.publish-mode .modal-head b{font-size:18px}
+.publish-back{width:42px;height:42px;border-radius:15px;background:#e7efff;color:#174ea6;font-size:25px;transition:.25s}
+.publish-back:active{transform:scale(.88) rotate(-8deg)}
+.publish-hero{position:relative;overflow:hidden;margin:18px;border-radius:26px;padding:23px 20px;color:white;background:linear-gradient(125deg,#092b72,#1557c9 55%,#6c8cff);box-shadow:0 18px 38px #1557c933}
+.publish-hero:before,.publish-hero:after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;width:190px;height:190px;right:-55px;top:-95px;animation:orbit 12s linear infinite}
+.publish-hero:after{width:120px;height:120px;right:45%;top:45%;animation:orbit 9s linear infinite reverse}
+.publish-hero h2{position:relative;font-size:21px;margin:0 0 8px;z-index:1}
+.publish-hero p{position:relative;font-size:11px;line-height:1.9;margin:0;max-width:85%;color:#e4edff;z-index:1}
+.publish-hero .rocket{position:absolute;left:18px;bottom:10px;font-size:52px;filter:drop-shadow(0 8px 12px #001b55aa);animation:floatRocket 3s ease-in-out infinite}
+.publish-form-wrap{padding:0 18px 30px;max-width:720px;margin:auto}
+.publish-form-wrap .field{background:#fff;padding:13px;border:1px solid #e2eaf8;border-radius:17px;margin:12px 0;box-shadow:0 6px 20px #315b9910;transition:.25s}
+.publish-form-wrap .field:focus-within{border-color:#6b9df4;box-shadow:0 0 0 4px #4285f41b,0 9px 24px #315b9914;transform:translateY(-2px)}
+.publish-form-wrap .field label{font-size:12px;color:#31517e;font-weight:700}
+.publish-form-wrap .field input,.publish-form-wrap .field textarea,.publish-form-wrap .field select{border:0;background:#f7f9fd;border-radius:11px;font-size:13px}
+.publish-submit{position:relative;overflow:hidden;width:100%;padding:16px;border-radius:17px;color:white;font-weight:800;font-size:14px;background:linear-gradient(100deg,#0846ad,#2675f5,#0846ad);background-size:200% 100%;box-shadow:0 12px 25px #1557c944;animation:gradientFlow 4s linear infinite,buttonPulse 2.4s ease-in-out infinite;transition:transform .2s}
+.publish-submit:before{content:"";position:absolute;top:-60%;left:-45%;width:35%;height:220%;background:#ffffff55;transform:rotate(25deg);animation:shine 3.2s ease-in-out infinite}
+.publish-submit:disabled{opacity:.7;animation:none}
+.upload-progress{display:none;margin:14px 0;padding:15px;border-radius:17px;background:#e8f0fe;color:#174ea6}
+.upload-progress.show{display:block;animation:rise .35s ease}
+.upload-progress .track{height:9px;background:#c6d8fa;border-radius:20px;overflow:hidden;margin-top:10px}
+.upload-progress .bar{height:100%;width:0;background:linear-gradient(90deg,#4285f4,#16a765);border-radius:20px;transition:width .25s}
+.online-search{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;border-radius:16px;background:linear-gradient(110deg,#e8f0fe,#f4f8ff);border:1px solid #d6e4ff;animation:rise .3s ease}
+.online-search b{font-size:12px}.online-search small{display:block;color:#5f6368;font-size:10px;margin-top:4px}
+.online-search button{background:#0b57d0;color:white;border-radius:20px;padding:10px 14px;font-size:11px;white-space:nowrap}
+@keyframes veilIn{from{opacity:0}to{opacity:1}}@keyframes publishIn{from{opacity:0;transform:translateY(55px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes floatRocket{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(5deg)}}
+@keyframes orbit{to{transform:rotate(360deg)}}@keyframes gradientFlow{to{background-position:200% 0}}@keyframes buttonPulse{0%,100%{box-shadow:0 12px 25px #1557c933}50%{box-shadow:0 15px 32px #1557c966}}
+@keyframes shine{0%,55%{left:-50%}85%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+/* Mobile-first polish */
+html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+body{background:radial-gradient(ellipse at 15% 0%,#e8f1ff 0,transparent 38%),#f7f9ff;color:#14213d}
+.app-shell{width:100%;max-width:560px;min-height:100svh;background:#fbfcff;box-shadow:0 0 55px #1d3c6810;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.header{height:64px;padding:0 12px;gap:8px;background:#ffffffed}
+.brand{min-width:auto;gap:6px}.brandname{font-size:15px}.brandmark{width:29px;height:29px}
+.search{height:40px;min-width:0;padding:0 11px;gap:7px;background:#f0f4fc}.search input{font-size:12px}
+.avatar{width:30px;height:30px;margin:0;flex:0 0 30px}
+.tabs{gap:22px;padding:0 15px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+main{padding:14px 14px}.section{margin:9px 0 22px}
+.feature{grid-template-columns:1fr .62fr;min-height:174px;border-radius:23px;background:linear-gradient(135deg,#e9f1ff,#dce8ff 55%,#f1eaff);box-shadow:0 12px 30px #426bb51a}
+.feature-copy{padding:16px 14px}.feature h2{font-size:18px;line-height:1.65}.feature p{font-size:11px}.feature-art{font-size:57px;background:radial-gradient(circle at 50% 45%,#fff 0 9%,#dce8ff 10% 28%,#b8ceff 29% 55%,#9ebaff 56%)}
+.app-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.app-card{background:#fff;border:1px solid #edf1f8;border-radius:19px;padding:13px 12px;box-shadow:0 7px 22px #294b7810;animation:cardRise .45s both}
+.app-icon{width:58px;height:58px;border-radius:17px;margin-bottom:9px}
+.app-name{font-size:13px}.app-meta{font-size:10px}
+.category-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category{border:1px solid #e8edf7;border-radius:16px;padding:13px 10px;box-shadow:0 5px 16px #294b780a}
+.publish-card{border:0;border-radius:22px;padding:18px;background:linear-gradient(130deg,#101f49,#2259b7 65%,#8b76e8);color:#fff;box-shadow:0 15px 32px #2453a633}.publish-card p{color:#e1eaff}.publish-card h3{font-size:15px}.blue-btn{background:#fff;color:#174ea6;box-shadow:0 7px 20px #071b4a44}
+.bottom{background:#ffffffed;backdrop-filter:blur(18px);padding-bottom:calc(8px + env(safe-area-inset-bottom));border-color:#e8edf7}.bottom-inner{max-width:560px}.bottom button{min-width:0;flex:1;font-size:10px}.bottom button.active span{padding:3px 19px}
+.detail-wrap{padding:18px 15px 110px}.detail-head{gap:13px}.detail-title{font-size:20px}.detail-icon{width:72px;height:72px;border-radius:20px}.detail-stats{gap:5px}.install{border-radius:16px;box-shadow:0 10px 24px #0b57d044}
+.screens{display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;padding:3px 1px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin}.screen-img{width: min(66vw,230px);height:330px;flex:0 0 auto;object-fit:cover;border-radius:19px;box-shadow:0 8px 22px #182d4a20;scroll-snap-align:center}.no-screens{padding:20px;background:#f2f5fb;border-radius:15px;color:#7a879b;font-size:12px}
+.publish-form-wrap{padding:0 14px 30px;max-width:560px;margin:auto}.publish-form-wrap .field{border-radius:17px;padding:13px;margin:11px 0}.publish-form-wrap .field input,.publish-form-wrap .field textarea,.publish-form-wrap .field select{max-width:100%;min-width:0}.publish-hero{margin:14px;border-radius:25px}.publish-hero h2{font-size:20px}.modal-bg.publish-mode .modal{overflow-x:hidden}
+@keyframes cardRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:700px){.app-shell{max-width:560px}.app-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+<header class="header">
+<button class="menu" onclick="showPublish()">☰</button>
+<div class="brand"><div class="brandmark">▶</div><div class="brandname">Sahab <span>Store</span></div></div>
+<label class="search">⌕ <input id="search" placeholder="جست‌وجو در برنامه‌ها و بازی‌ها..." oninput="render()"><span>🎙</span></label>
+<div class="avatar">S</div>
+</header>
+<nav class="tabs">
+<button class="active" onclick="setTab('برای شما',this)">برای شما</button>
+<button onclick="setTab('برترین‌ها',this)">برترین‌ها</button>
+<button onclick="setTab('کودکان',this)">کودکان</button>
+<button onclick="setTab('دسته‌بندی‌ها',this)">دسته‌بندی‌ها</button>
+</nav>
+<main>
+<section class="section">
+<div class="feature">
+<div class="feature-copy"><span class="feature-label">SAHAB STORE • فروشگاه برنامه‌ها</span><h2>دنیای تازه‌ای از برنامه‌ها را کشف کن</h2><p>برنامه‌های کاربردی، بازی‌های سرگرم‌کننده و ابزارهای محبوب؛ همه در یک‌جا.</p><button onclick="document.getElementById('apps-section').scrollIntoView({behavior:'smooth'})">کشف برنامه‌ها</button></div>
+<div class="feature-art">📲</div>
+</div>
+</section>
+<section class="section" id="apps-section">
+<h2 class="section-title" id="list-title">برنامه‌های فروشگاه</h2>
+<p class="sub">برای دیدن جزئیات هر برنامه روی آن بزن.</p>
+<div class="app-row" id="app-list"></div>
+</section>
+<section class="section">
+<h2 class="section-title">دسته‌بندی‌ها</h2>
+<div class="category-row">
+<button class="category" onclick="filterCat('شبکه اجتماعی')"><span class="ci">💬</span><b>شبکه اجتماعی</b></button>
+<button class="category" onclick="filterCat('بازی')"><span class="ci">🎮</span><b>بازی‌ها</b></button>
+<button class="category" onclick="filterCat('آموزش')"><span class="ci">📚</span><b>آموزش</b></button>
+<button class="category" onclick="filterCat('ابزار')"><span class="ci">🧰</span><b>ابزارها</b></button>
+</div>
+</section>
+<section class="section">
+<div class="publish-card"><div><h3>برنامه‌ات را به Sahab Store بیاور</h3><p>فایل APK خود را ارسال کن تا در فروشگاه نمایش داده شود.</p></div><button class="blue-btn" onclick="showPublish()">انتشار برنامه</button></div>
+</section>
+<p class="footer-note">Sahab Store — اطلاعات برنامه‌ها در Firestore و فایل‌های APK در Appwrite ذخیره می‌شوند.</p>
+</main>
+</div>
+<nav class="bottom"><div class="bottom-inner">
+<button class="active" onclick="homeNav(this)"><span>⌂</span>خانه</button><button onclick="focusSearch(this)"><span>⌕</span>جست‌وجو</button><button onclick="showPublish(this)"><span>＋</span>انتشار</button><button onclick="showAbout(this)"><span>☻</span>درباره</button>
+</div></nav>
+<div class="overlay" id="detail">
+<div class="detail-top"><button class="backbtn" onclick="closeDetail()">‹</button><span>جزئیات برنامه</span></div>
+<div class="detail-wrap" id="detail-content"></div>
+</div>
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><b id="modal-title">انتشار برنامه</b><button class="x" onclick="closeModal()">×</button></div><div id="modal-content"></div></div></div>
+<div class="toast" id="toast"></div>
+<script type="module">
+const firebaseConfig = {
+ apiKey: "AIzaSyDVXXPUsEXEmmX4afVwFzlz7d7WAsczP3U",
+ authDomain: "mohammadi-afe73.firebaseapp.com",
+ projectId: "mohammadi-afe73",
+ storageBucket: "mohammadi-afe73.firebasestorage.app",
+ messagingSenderId: "194785582108",
+ appId: "1:194785582108:web:fad9cd54bbb064fe6c93d9",
+ measurementId: "G-BNJCXNFCTV"
+};
+const appwriteConfig = {
+ endpoint: "https://fra.cloud.appwrite.io/v1",
+ projectId: "6b288056002789de760b",
+ bucketId: "6b2880c1003a29750d54"
+};
+let db=null,fbReady=false,fbApi={};
+try{
+ const [appMod,fsMod]=await Promise.all([
+  import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+  import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+ ]);
+ const app=appMod.initializeApp(firebaseConfig);
+ db=fsMod.getFirestore(app);
+ fbApi={...fsMod};fbReady=true;
+}catch(e){console.warn("Firebase init issue",e)}
+let userApps=[],activeCategory="همه",activeTab="برای شما",visibleApps=[];
+const $=id=>document.getElementById(id);
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3200)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ visibleApps=[...userApps].filter(a=>(activeCategory==="همه"||a.category===activeCategory)&&(`${a.name} ${a.category} ${a.description}`.toLowerCase().includes(q)));
+ $("list-title").textContent=activeCategory==="همه"?(activeTab==="برترین‌ها"?"برنامه‌های برتر":activeTab==="کودکان"?"برنامه‌های کودکان":"برنامه‌های فروشگاه"):activeCategory;
+ $("app-list").innerHTML=visibleApps.map((a,i)=>`<article class="app-card" onclick="openDetail(${i})"><div class="app-icon" style="background:${esc(a.color||"#e8f0fe")}">${a.iconUrl?`<img src="${esc(a.iconUrl)}" alt="">`:esc(a.icon||"📦")}</div><div class="app-name">${esc(a.name)}</div><div class="app-meta">${esc(a.category)}<br>${esc(a.size||"")}</div><div class="stars">★ <b>${esc(a.rating||"—")}</b></div></article>`).join("")+(q?`<div class="online-search"><div><b>نتایج بیشتر برای «${esc(q)}»</b><small>جستجوی زنده در فروشگاه Google Play</small></div><button onclick="searchOnline('${encodeURIComponent(q)}')">جستجوی آنلاین ↗</button></div>`:"")||'<div class="empty">هنوز برنامه‌ای منتشر نشده است. اولین برنامه را منتشر کن!</div>';
+}
+window.searchOnline=q=>{const term=decodeURIComponent(q||"");if(!term)return;window.open("https://play.google.com/store/search?q="+encodeURIComponent(term)+"&c=apps","_blank","noopener");};
+async function loadApps(){
+ if(!fbReady)return;
+ try{
+  const snap=await fbApi.getDocs(fbApi.query(fbApi.collection(db,"apps"),fbApi.orderBy("createdAt","desc")));
+  userApps=snap.docs.map(d=>({id:d.id,...d.data(),userUploaded:true}));
+  render();
+ }catch(e){console.warn(e);toast("اتصال دیتابیس برقرار نشد؛ قوانین Firestore را بررسی کن.")}
+}
+window.openDetail=i=>{
+ const a=visibleApps[i];const canDownload=!!(a.filePath||a.fileUrl);
+ $("detail-content").innerHTML=`
+ <div class="detail-head"><div class="detail-icon" style="background:${esc(a.color||"#e8f0fe")}">${a.iconUrl?`<img src="${esc(a.iconUrl)}" style="width:100%;height:100%;object-fit:cover;border-radius:22px">`:esc(a.icon||"📦")}</div><div><h1 class="detail-title">${esc(a.name)}</h1><div class="detail-dev">${esc(a.publisher||"Sahab Store")}</div><div class="app-meta">${esc(a.category)}</div></div></div>
+ <div class="detail-stats"><div class="stat"><b>★ ${esc(a.rating||"جدید")}</b><small>امتیاز</small></div><div class="stat"><b>${esc(a.downloads||"—")}</b><small>دانلود</small></div><div class="stat"><b>${esc(a.size||"—")}</b><small>حجم</small></div></div>
+ <button class="install" ${canDownload?"":"disabled"} onclick="downloadApp('${esc(a.id)}')">${canDownload?"⬇  نصب / دانلود":"فایل نصب هنوز در فروشگاه موجود نیست"}</button>
+ <h3 style="font-size:17px">درباره این برنامه</h3><p class="detail-desc">${esc(a.description)}</p>
+ <h3 style="font-size:16px;margin-top:24px">تصاویر برنامه</h3><div class="screens">${(a.screenshotUrls||[]).map((u,n)=>`<img class="screen-img" src="${esc(u)}" alt="تصویر ${n+1}" onclick="window.open(this.src,'_blank')">`).join("")||'<div class="no-screens">هنوز تصویری برای این برنامه ثبت نشده است.</div>'}</div>
+ <p class="hint" style="margin-top:18px">فایل APK از فضای Appwrite دریافت می‌شود. نصب نهایی را اندروید با اجازه خودت انجام می‌دهد.</p>`;
+ $("detail").classList.add("show");
+};
+window.downloadApp=async id=>{
+ const a=userApps.find(x=>x.id===id);
+ if(!a){toast("برنامه پیدا نشد.");return}
+ if(!a.appwriteFileId){toast("فایل APK این برنامه هنوز در فروشگاه بارگذاری نشده است.");return}
+ const btn=document.querySelector(".install");
+ if(btn){btn.disabled=true;btn.textContent="در حال دریافت فایل…"}
+ try{
+  const url=`${appwriteConfig.endpoint}/storage/buckets/${appwriteConfig.bucketId}/files/${encodeURIComponent(a.appwriteFileId)}/download`;
+  const response=await fetch(url,{headers:{"X-Appwrite-Project":appwriteConfig.projectId}});
+  if(!response.ok)throw new Error("Appwrite download "+response.status);
+  const blob=await response.blob();
+  const objectUrl=URL.createObjectURL(blob);
+  const link=document.createElement("a");link.href=objectUrl;link.download=(a.name.replace(/[^a-z0-9آ-ی_-]/gi,"_")||"app")+".apk";
+  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+  toast("دانلود آغاز شد؛ برای نصب فایل را باز و اجازه اندروید را تأیید کن.");
+ }catch(e){console.error(e);toast("دانلود ناموفق بود؛ دسترسی خواندن فایل یا دامنه مجاز Appwrite را بررسی کن.")}
+ finally{if(btn){btn.disabled=false;btn.textContent="⬇  نصب / دانلود"}}
+};
+window.closeDetail=()=>$("detail").classList.remove("show");
+window.setTab=(tab,el)=>{activeTab=tab;document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));el.classList.add("active");activeCategory=tab==="کودکان"?"آموزش":"همه";render()};
+window.filterCat=c=>{activeCategory=c;render();$("apps-section").scrollIntoView({behavior:"smooth"})};
+window.homeNav=el=>{activeCategory="همه";$("search").value="";render();setBottom(el)};
+window.focusSearch=el=>{$("search").focus();setBottom(el)};
+function setBottom(el){document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));if(el)el.classList.add("active")}
+window.showPublish=()=>{
+ $("modal-title").innerHTML='<button class="publish-back" type="button" onclick="closeModal()" aria-label="برگشت">‹</button> <span>انتشار اپلیکیشن</span>';
+ $("modal-content").innerHTML=`<div class="publish-hero"><h2>برنامه‌ات را به دنیا معرفی کن</h2><p>مشخصات برنامه و فایل APK را بفرست. پس از ثبت موفق، برنامه در فهرست Sahab Store نمایش داده می‌شود.</p><span class="rocket">🚀</span></div>
+ <div class="publish-form-wrap"><form id="publish-form">
+ <div class="field"><label>نام اپلیکیشن *</label><input name="name" required maxlength="60" placeholder="نام برنامه"></div>
+ <div class="field"><label>دسته‌بندی *</label><select name="category"><option>آموزش</option><option>بازی</option><option>ابزار</option><option>شبکه اجتماعی</option><option>سرگرمی</option></select></div>
+ <div class="field"><label>توضیحات *</label><textarea name="description" required maxlength="500" placeholder="توضیح کوتاه درباره برنامه"></textarea></div>
+ <div class="field"><label>نام سازنده (اختیاری)</label><input name="publisher" maxlength="60" placeholder="نام سازنده"></div>
+ <div class="field"><label>فایل APK *</label><input name="apk" type="file" accept=".apk,application/vnd.android.package-archive" required><div class="hint">حداکثر حجم ۵۰ مگابایت</div></div>
+ <div class="field"><label>آیکون برنامه (اختیاری)</label><input name="icon" type="file" accept="image/png,image/jpeg,image/webp"></div>
+ <div class="field"><label>تصاویر داخل برنامه (چند عکس انتخاب کن) *</label><input name="screenshots" type="file" accept="image/png,image/jpeg,image/webp" multiple><div class="hint">می‌توانی چندین تصویر از صفحات برنامه انتخاب کنی. هر تصویر حداکثر ۵ مگابایت.</div></div>
+ <div class="upload-progress" id="upload-progress"><b id="upload-status">آماده‌سازی فایل…</b><div class="track"><div class="bar" id="upload-bar"></div></div><small id="upload-percent">۰٪</small></div>
+ <button class="publish-submit" type="submit">✦ بارگذاری و انتشار برنامه</button>
+ <p class="hint" style="text-align:center;margin-top:13px">فقط برنامه‌هایی را ارسال کن که اجازه انتشار آن‌ها را داری.</p>
+ </form></div>`;
+ $("modal-bg").classList.add("show","publish-mode");
+ $("publish-form").addEventListener("submit",uploadApp);
+};
+async function uploadApp(e){
+ e.preventDefault();const f=e.currentTarget,fd=new FormData(f),apk=fd.get("apk"),icon=fd.get("icon"),screenshots=[...f.querySelector('[name="screenshots"]').files];
+ if(!apk||!apk.name.toLowerCase().endsWith(".apk")){toast("لطفاً فایل با پسوند APK انتخاب کن.");return}
+ if(apk.size>50*1024*1024){toast("حجم APK نباید بیشتر از ۵۰ مگابایت باشد.");return}
+ if(icon&&icon.size>5*1024*1024){toast("حجم آیکون نباید بیشتر از ۵ مگابایت باشد.");return}
+ if(screenshots.some(x=>x.size>5*1024*1024)){toast("هر تصویر باید حداکثر ۵ مگابایت باشد.");return}
+ if(screenshots.length>12){toast("حداکثر ۱۲ تصویر انتخاب کن.");return}
+ if(location.protocol==="content:"||location.protocol==="file:"){toast("برای انتشار، سایت را از GitHub Pages باز کن؛ فایل محلی اجازه اتصال مطمئن به Appwrite ندارد.");return}
+ if(!fbReady){toast("اتصال Firestore برقرار نیست؛ تنظیمات Firebase را بررسی کن.");return}
+ const btn=f.querySelector("button[type=submit]"),progress=$("upload-progress"),bar=$("upload-bar"),status=$("upload-status"),pct=$("upload-percent");
+ btn.disabled=true;btn.textContent="در حال ارسال…";progress.classList.add("show");
+ let uploadedFileId=null;
+ const setProgress=(n,label)=>{bar.style.width=n+"%";pct.textContent=Math.round(n)+"٪";if(label)status.textContent=label};
+ try{
+  const headers={"X-Appwrite-Project":appwriteConfig.projectId},uploadUrl=`${appwriteConfig.endpoint}/storage/buckets/${appwriteConfig.bucketId}/files`;
+  const fileId=crypto.randomUUID().replaceAll("-",""),chunkSize=5*1024*1024,total=Math.max(1,Math.ceil(apk.size/chunkSize));
+  for(let i=0;i<total;i++){
+   const from=i*chunkSize,to=Math.min(apk.size,from+chunkSize),chunk=apk.slice(from,to),body=new FormData();
+   body.append("file",chunk,apk.name);
+   if(i===0){body.append("fileId",fileId);body.append("permissions[]",'read("any")');}
+   const chunkHeaders={...headers};
+   if(total>1||i>0){chunkHeaders["X-Appwrite-ID"]=fileId;chunkHeaders["X-Appwrite-Chunk-Number"]=String(i);chunkHeaders["X-Appwrite-Chunk-Total"]=String(total);chunkHeaders["Content-Range"]=`bytes ${from}-${to-1}/${apk.size}`;}
+   setProgress((i/total)*75,`بارگذاری APK · بخش ${i+1} از ${total}`);
+   const up=await fetch(uploadUrl,{method:"POST",headers:chunkHeaders,body});
+   let upData={};try{upData=await up.json()}catch(_){}
+   if(!up.ok)throw new Error(upData.message||`Appwrite پاسخ ${up.status} داد. شناسه پروژه، دسترسی Bucket و دامنه مجاز را بررسی کن.`);
+   if(i===total-1)uploadedFileId=upData.$id||fileId;
+   setProgress(((i+1)/total)*75,`فایل APK · ${i+1} از ${total} بخش تکمیل شد`);
+  }
+  const uploadSmallFile=async(file,label)=>{const id=crypto.randomUUID().replaceAll("-",""),b=new FormData();b.append("file",file,file.name);b.append("fileId",id);b.append("permissions[]",'read("any")');const r=await fetch(uploadUrl,{method:"POST",headers,body:b});let d={};try{d=await r.json()}catch(_){}if(!r.ok)throw new Error(d.message||`بارگذاری ${label} ناموفق بود (${r.status})`);return `${appwriteConfig.endpoint}/storage/buckets/${appwriteConfig.bucketId}/files/${d.$id}/view?project=${appwriteConfig.projectId}`};
+  let iconUrl="";if(icon&&icon.size){setProgress(78,"در حال بارگذاری آیکون…");iconUrl=await uploadSmallFile(icon,"آیکون")}
+  const screenshotUrls=[];
+  for(let i=0;i<screenshots.length;i++){setProgress(80+(i/Math.max(1,screenshots.length))*7,`بارگذاری تصویر ${i+1} از ${screenshots.length}…`);screenshotUrls.push(await uploadSmallFile(screenshots[i],"تصویر"))}
+  setProgress(88,"در حال ثبت مشخصات در فروشگاه…");
+  await fbApi.addDoc(fbApi.collection(db,"apps"),{name:fd.get("name"),category:fd.get("category"),description:fd.get("description"),publisher:fd.get("publisher")||"ناشر مستقل",appwriteFileId:uploadedFileId,iconUrl,screenshotUrls,createdAt:fbApi.serverTimestamp(),rating:"جدید",size:(apk.size/1024/1024).toFixed(1)+" MB",color:"#e8f0fe"});
+  setProgress(100,"انتشار با موفقیت انجام شد!");toast("برنامه با موفقیت در فروشگاه ثبت شد.");setTimeout(closeModal,900);await loadApps();
+ }catch(err){
+  console.error(err);let message=err.message||"خطای اتصال یا دسترسی";
+  if(err instanceof TypeError&&/fetch/i.test(message))message="اتصال برقرار نشد. دامنه سایت را در Appwrite → Platforms ثبت کن و Endpoint منطقه پروژه را بررسی کن.";
+  toast("بارگذاری انجام نشد: "+message);status.textContent="ارسال ناموفق بود؛ تنظیمات اتصال را بررسی کن.";
+ }finally{btn.disabled=false;btn.textContent="✦ بارگذاری و انتشار برنامه"}
+}
+window.showAbout=()=>{ $("modal-title").textContent="درباره Sahab Store";$("modal-content").innerHTML='<p style="font-size:13px;line-height:2;color:#5f6368">Sahab Store فروشگاهی روشن و ساده برای کشف برنامه‌های اندرویدی است. کاربران می‌توانند برنامه‌های خود را برای انتشار بارگذاری کنند و فایل‌های موجود از فضای Appwrite دریافت می‌شوند.</p><p class="hint">نسخه فعلی رابط کاربری و اتصال اولیه Firebase را دارد. برای مدیریت امن حذف برنامه‌ها و تعیین رمز مدیر در اولین استفاده، باید Cloud Function امن جداگانه نصب شود.</p>';$("modal-bg").classList.add("show")};
+window.closeModal=()=>{$("modal-bg").classList.remove("show","publish-mode")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeDetail()}});
+render();loadApps();
+</script>
+</body></html>
